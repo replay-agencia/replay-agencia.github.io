@@ -1,0 +1,5 @@
+# Replay — cuando compren el dominio, cambiar la dirección del sitemap
+User-agent: *
+Allow: /
+
+Sitemap: https://replay-agencia.github.io/sitemap.xml

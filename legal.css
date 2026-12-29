@@ -1,0 +1,36 @@
+
+:root{--negro:#050505;--blanco:#FFFFFF;--azul:#0052FF;--title:'Archivo Black',system-ui,sans-serif;--text:'Plus Jakarta Sans',system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--text);font-weight:700;background:var(--blanco);color:var(--negro);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);border-bottom:1px solid rgba(5,5,5,.12)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}
+.brand i{font-style:normal;color:var(--azul)}
+.volver{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.volver:hover{color:var(--azul)}
+main{max-width:760px;margin:0 auto;padding:clamp(48px,9vh,100px) var(--pad) 100px}
+.lbl{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul)}
+h1{font-family:var(--title);font-weight:400;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.05em;margin:18px 0 14px}
+h1 span{color:var(--azul)}
+.fecha{font-weight:300;font-size:15px;color:#333}
+.intro{margin-top:34px;padding:20px 22px;border:1px solid var(--negro);border-left:4px solid var(--azul);font-size:16px}
+h2{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;line-height:1.15;margin:52px 0 14px;padding-top:22px;border-top:1px solid rgba(5,5,5,.15)}
+h2 b{color:var(--azul);font-weight:400;margin-right:10px}
+p,li{font-size:16px}
+p+p{margin-top:12px}
+p.s,li.s{font-weight:300}
+ul{list-style:none;margin:12px 0;display:grid;gap:8px}
+ul li{position:relative;padding-left:22px;font-weight:300}
+ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--azul)}
+ul li strong{font-weight:700}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th{background:var(--negro);color:var(--blanco);text-align:left;padding:10px 12px;font-weight:700}
+td{border-bottom:1px solid rgba(5,5,5,.2);padding:10px 12px;font-weight:300;vertical-align:top}
+.tabla{overflow-x:auto}
+.clave{margin-top:18px;background:var(--negro);color:var(--blanco);padding:20px 22px;font-size:16px}
+footer{border-top:1px solid rgba(5,5,5,.12);padding:24px var(--pad);display:flex;flex-wrap:wrap;gap:18px 28px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+footer a{text-decoration:none}
+footer a:hover{color:var(--azul)}
