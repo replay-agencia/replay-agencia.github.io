@@ -651,10 +651,10 @@ footer{padding-top:80px;overflow:hidden}
         <div class="fld"><label>Tipo de negocio</label>
           <div class="chips">
             <label><input type="radio" name="tipo" value="Empresa / servicios"><span>Empresa</span></label>
-            <label><input type="radio" name="tipo" value="Tienda online"><span>Tienda online</span></label>
+            <label><input type="radio" name="tipo" value="E-commerce"><span>E-commerce</span></label>
             <label><input type="radio" name="tipo" value="Infoproducto"><span>Infoproducto</span></label>
-            <label><input type="radio" name="tipo" value="Negocio local"><span>Negocio local</span></label>
             <label><input type="radio" name="tipo" value="Marca personal"><span>Marca personal</span></label>
+            <label><input type="radio" name="tipo" value="Negocio local"><span>Negocio local</span></label>
             <label><input type="radio" name="tipo" value="Otro"><span>Otro</span></label>
           </div></div>
         <div class="fld"><label for="fFac">Facturación mensual aproximada</label>
@@ -663,6 +663,7 @@ footer{padding-top:80px;overflow:hidden}
           <div class="chips">
             <label><input type="radio" name="cierre" value="Sí"><span>Sí</span></label>
             <label><input type="radio" name="cierre" value="No"><span>No</span></label>
+            <label><input type="radio" name="cierre" value="No lo necesita"><span>No lo necesito</span></label>
           </div></div>
         <div class="fld"><label>¿En qué necesitas ayuda?</label>
           <div class="chips">
@@ -677,7 +678,7 @@ footer{padding-top:80px;overflow:hidden}
 
       <div class="pane" data-p="3">
         <h3>Tus objetivos</h3><p class="s">Lo último y agendamos.</p>
-        <div class="fld"><label for="fObj">¿Qué quieres conseguir en 90 días?</label><textarea id="fObj" maxlength="2000" placeholder="Vender más, contestar menos mensajes, ordenar mis ventas…"></textarea></div>
+        <div class="fld"><label for="fObj">¿Qué quieres conseguir en 90 días?</label><textarea id="fObj" maxlength="2000" placeholder="Vender más, no contestar mensajes, ordenar mis ventas…"></textarea></div>
         <div class="two">
           <div class="fld"><label for="fPre">Presupuesto mensual</label><select id="fPre"><option value="">Elige</option><option>1.000 – 2.000 USD</option><option>2.000 – 3.000 USD</option><option>Más de 3.000 USD</option></select></div>
           <div class="fld"><label for="fCua">¿Cuándo empezar?</label><select id="fCua"><option value="">Elige</option><option>Ya mismo</option><option>Este mes</option><option>En 1-3 meses</option><option>Solo estoy mirando</option></select></div>
@@ -905,7 +906,7 @@ const CAMPOS=[
   [1,'#fRed',()=>val('#fRed').length>1,'Escribe tu Instagram o web. Si no tienes, pon “no tengo”.'],
   [2,'input[name=tipo]',()=>elegido('tipo'),'Elige tu tipo de negocio.'],
   [2,'#fFac',()=>!!val('#fFac'),'Elige una opción.'],
-  [2,'input[name=cierre]',()=>elegido('cierre'),'Elige sí o no.'],
+  [2,'input[name=cierre]',()=>elegido('cierre'),'Elige una opción.'],
   [2,'input[name=ayuda]',()=>elegido('ayuda'),'Elige al menos una opción.'],
   [3,'#fObj',()=>val('#fObj').length>2,'Cuéntanos qué quieres conseguir.'],
   [3,'#fPre',()=>!!val('#fPre'),'Elige una opción.'],
