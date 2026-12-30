@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://mrjaptawbqmtjubreclr.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://mrjaptawbqmtjubreclr.supabase.co https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <script> if(location.protocol==='http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace('https://'+location.host+location.pathname+location.search+location.hash);</script>
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -319,8 +319,12 @@ form{align-self:start;position:relative;padding:clamp(22px,3vw,40px)}
 .fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--azul);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .fld:focus-within::after{transform:none}
 .fld input::placeholder,.fld textarea::placeholder{color:rgba(5,5,5,.32);font-weight:300}
-.fld.bad input,.fld.bad select{border-color:#C4271B}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.fld.bad > input,.fld.bad > select,.fld.bad > textarea{border-color:#C4271B;box-shadow:0 1px 0 #C4271B}
+.fld.bad > label,.okbox.bad{color:#C4271B}
+.fld.bad .chips span,.okbox.bad input{border-color:#C4271B}
+.fld.bad::after{display:none}
+.msg{color:#C4271B;font-size:14px;font-weight:700;line-height:1.35;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips label{cursor:pointer}
 .chips input{position:absolute;opacity:0;pointer-events:none}
@@ -384,7 +388,7 @@ footer{padding-top:80px;overflow:hidden}
   .proc .counter{display:none}
   .proc .steps{padding:40px 0 clamp(60px,10vh,120px)}
   .proc .step{min-height:auto;padding:36px 0;opacity:1}
-  .panel-sec,.faq,.contact,.who{grid-template-columns:1fr}
+  .panel-sec,.faq,.contact,.who{grid-template-columns:minmax(0,1fr)}
   .manifest .txt{grid-column:1/13}
   .manifest .side{grid-column:1/13;padding:0 0 20px}
   .ftop{grid-template-columns:1fr 1fr}
@@ -638,7 +642,7 @@ footer{padding-top:80px;overflow:hidden}
         <div class="fld"><label for="fMail">Correo</label><input id="fMail" type="email" autocomplete="email" maxlength="200" placeholder="tu@correo.com"></div>
         <div class="two">
           <div class="fld"><label for="fNeg">Negocio o marca</label><input id="fNeg" autocomplete="organization" maxlength="160" placeholder="Ej: Clínica Sol"></div>
-          <div class="fld"><label for="fRed">Instagram o web</label><input id="fRed" maxlength="300" placeholder="@tumarca"></div>
+          <div class="fld"><label for="fRed">Instagram o web</label><input id="fRed" maxlength="300" placeholder="@tumarca o “no tengo”"></div>
         </div>
       </div>
 
@@ -684,7 +688,6 @@ footer{padding-top:80px;overflow:hidden}
       <div class="pane done" data-p="4">
         <h3 id="dTit">Gracias.</h3>
         <p id="dTxt" class="s" style="font-size:18px;max-width:440px"></p>
-        <div id="dRes"></div>
         <div class="acts" id="dActs"></div>
       </div>
 
@@ -723,6 +726,7 @@ footer{padding-top:80px;overflow:hidden}
 
 const CONFIG = {
   correo:     'replay.grwth@gmail.com',
+  claveCorreo:'6905e6e4-1334-475b-afa9-4990f296443a',
   whatsapp:   '',
   calendario: '',
   youtube:    'https://www.youtube.com/@Replay.Agency',
@@ -732,7 +736,6 @@ const CONFIG = {
   tiktok:     'https://www.tiktok.com/@replay.ag',
   ga4:        '',
 };
-const DM_URL = 'https://ig.me/m/replay.ag';
 const SUPABASE_URL = 'https://mrjaptawbqmtjubreclr.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_muOzNAxN_e-IGiAj1LcQPw_eqeKfVOX';
 
@@ -892,19 +895,41 @@ function ver(n){
   $('#fNext').innerHTML=(n===3?'Enviar y agendar ':'Siguiente ')+ARROW;
   $('#fErr').textContent='';
 }
-const marca=(id,ok)=>{ $(id).closest('.fld').classList.toggle('bad',!ok); return ok; };
+
+const elegido=n=>!!$(`input[name=${n}]:checked`);
+const CAMPOS=[
+  [1,'#fNom',()=>val('#fNom').length>1,'Escribe tu nombre.'],
+  [1,'#fTel',()=>/^\+?[\d\s().-]+$/.test(val('#fTel')) && /^\d{7,15}$/.test(val('#fTel').replace(/\D/g,'')),()=>val('#fTel')?'Revisa el número: solo números, con código de país.':'Escribe tu WhatsApp.'],
+  [1,'#fMail',()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(val('#fMail')),()=>val('#fMail')?'Revisa el correo: parece incompleto.':'Escribe tu correo.'],
+  [1,'#fNeg',()=>val('#fNeg').length>1,'Escribe el nombre de tu negocio o marca.'],
+  [1,'#fRed',()=>val('#fRed').length>1,'Escribe tu Instagram o web. Si no tienes, pon “no tengo”.'],
+  [2,'input[name=tipo]',()=>elegido('tipo'),'Elige tu tipo de negocio.'],
+  [2,'#fFac',()=>!!val('#fFac'),'Elige una opción.'],
+  [2,'input[name=cierre]',()=>elegido('cierre'),'Elige sí o no.'],
+  [2,'input[name=ayuda]',()=>elegido('ayuda'),'Elige al menos una opción.'],
+  [3,'#fObj',()=>val('#fObj').length>2,'Cuéntanos qué quieres conseguir.'],
+  [3,'#fPre',()=>!!val('#fPre'),'Elige una opción.'],
+  [3,'#fCua',()=>!!val('#fCua'),'Elige una opción.'],
+  [3,'#fOk',()=>$('#fOk').checked,'Marca la casilla para poder enviarlo.'],
+];
+const cajaDe=el=>el.closest('.fld,.okbox');
+function limpia(el){
+  const c=cajaDe(el); if(!c) return;
+  c.classList.remove('bad'); $('#msg-'+(el.id||el.name))?.remove();
+  c.querySelectorAll('[aria-invalid]').forEach(x=>{ x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+}
 function valida(n){
-  if(n===1){
-    const tel=val('#fTel');
-    const a=[marca('#fNom',val('#fNom').length>1),
-      marca('#fTel',!tel || /^\+?[\d\s().-]{7,20}$/.test(tel)),
-      marca('#fMail',/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(val('#fMail'))),
-      marca('#fNeg',val('#fNeg').length>1)].every(Boolean);
-    if(!a) $('#fErr').textContent='Revisa los campos marcados.'; return a; }
-  if(n===2 && !$('input[name=tipo]:checked')){ $('#fErr').textContent='Elige el tipo de negocio.'; return false; }
-  if(n===2 && !$('input[name=cierre]:checked')){ $('#fErr').textContent='Dinos si tienes a alguien que cierre tus ventas.'; return false; }
-  if(n===3 && !$('#fOk').checked){ $('#fErr').textContent='Marca la casilla para poder enviarlo.'; return false; }
-  return true;
+  const mal=CAMPOS.filter(c=>c[0]===n).filter(([,sel,ok,msg])=>{
+    const el=$(sel), c=cajaDe(el); limpia(el);
+    if(ok()) return false;
+    const m=document.createElement('p'); m.className='msg'; m.id='msg-'+(el.id||el.name); m.textContent=typeof msg==='function'?msg():msg;
+    c.classList.add('bad'); c.classList.contains('okbox') ? c.after(m) : c.append(m);
+    el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby',m.id);
+    return true;
+  });
+  $('#fErr').textContent = !mal.length ? '' : mal.length===1 ? 'Falta completar 1 dato, marcado en rojo.' : `Falta completar ${mal.length} datos, marcados en rojo.`;
+  if(mal.length){ const el=$(mal[0][1]); el.focus({preventScroll:true}); cajaDe(el).scrollIntoView({block:'center'}); }
+  return !mal.length;
 }
 
 (() => {
@@ -912,7 +937,7 @@ function valida(n){
   todo.addEventListener('change',()=>resto.forEach(o=>o.checked=todo.checked));
   resto.forEach(o=>o.addEventListener('change',()=>{ todo.checked=resto.every(x=>x.checked); }));
 })();
-$$('#form input,#form select').forEach(el=>el.addEventListener('input',()=>el.closest('.fld')?.classList.remove('bad')));
+$$('#form input,#form select,#form textarea').forEach(el=>el.addEventListener('input',()=>{ limpia(el); if(!$('#form .bad')) $('#fErr').textContent=''; }));
 $('#fBack').onclick=()=>ver(paso-1);
 $('#form').addEventListener('submit',e=>{e.preventDefault();$('#fNext').click()});
 $('#fNext').onclick=async()=>{
@@ -926,24 +951,18 @@ $('#fNext').onclick=async()=>{
   const envios=JSON.parse(localStorage.getItem('replay-envios')||'[]').filter(t=>Date.now()-t<36e5);
   if(envios.length>=3){ b.disabled=false; ver(3); $('#fErr').textContent='Ya recibimos tu solicitud. Te escribimos muy pronto.'; return; }
   const bot=!!$('.hp').value || (Date.now()-T0<4000);
-  let ok=true;
-  if(!bot){ try{ const r=await fetch(SUPABASE_URL+'/rest/v1/solicitudes',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(fila)}); ok=r.ok; }catch{ ok=false; } }
+
+  const guardar=async()=>{ const r=await fetch(SUPABASE_URL+'/rest/v1/solicitudes',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(fila)}); return r.ok; };
+  const enviarCorreo=async()=>{ if(!CONFIG.claveCorreo) return false;
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+      access_key:CONFIG.claveCorreo, subject:'Nueva solicitud: '+fila.negocio, from_name:'Web de Replay', replyto:fila.correo,
+      'Nombre':fila.nombre,'WhatsApp':fila.telefono,'Correo':fila.correo,'Negocio o marca':fila.negocio,'Instagram o web':fila.redes,'Tipo de negocio':fila.tipo,'Facturación mensual':fila.facturacion,
+      '¿Tiene quien cierre ventas?':fila.cierre_ventas,'Necesita ayuda en':fila.ayuda.join(', '),'Objetivo en 90 días':fila.objetivo,'Presupuesto mensual':fila.presupuesto,'Cuándo empezar':fila.cuando })});
+    return r.ok && (await r.json()).success===true; };
+  const ok = bot || (await Promise.all([guardar(),enviarCorreo()].map(p=>p.catch(()=>false)))).some(Boolean);
   b.disabled=false;
 
-  if(!ok && CONFIG.calendario) ok=true;
-  if(!ok){
-
-    const res=['¡Hola Replay! Quiero agendar mi diagnóstico.','Nombre: '+fila.nombre,'Negocio: '+fila.negocio,fila.redes&&'Instagram o web: '+fila.redes,fila.tipo&&'Tipo: '+fila.tipo,
-      fila.ayuda.length&&'Necesito ayuda en: '+fila.ayuda.join(', '),fila.objetivo&&'Objetivo: '+fila.objetivo,fila.cuando&&'Cuándo empezar: '+fila.cuando].filter(Boolean).join('\n');
-    const wa=!!CONFIG.whatsapp; let cop=false;
-    if(!wa) try{ await navigator.clipboard.writeText(res); cop=true; }catch{}
-    $('#dTit').innerHTML=`Un paso más, <span class="k">${fila.nombre.split(' ')[0].replace(/[<>&]/g,'')}.</span>`;
-    $('#dTxt').textContent=wa?'Envíanos este resumen por WhatsApp y agendamos tu llamada.':(cop?'Ya copiamos este resumen. Pégalo':'Copia este resumen y pégalo')+' en nuestro DM de Instagram para agendar tu llamada.';
-    const ta=document.createElement('textarea'); ta.readOnly=true; ta.value=res; ta.rows=7; ta.setAttribute('aria-label','Resumen de tus datos');
-    const caja=document.createElement('div'); caja.className='fld'; caja.style.marginTop='22px'; caja.append(ta); $('#dRes').replaceChildren(caja);
-    $('#dActs').innerHTML=`<a class="btn lg" href="${wa?waURL(res):DM_URL}" target="_blank" rel="noopener">${wa?'Enviar por WhatsApp':'Abrir el DM'} ${ARROW}</a>`;
-    $('#fNav').classList.add('hide'); ver(4); $('#fstep').textContent='Falta un paso'; return;
-  }
+  if(!ok){ ver(3); $('#fErr').textContent='No pudimos enviar tus datos. Revisa tu conexión y vuelve a tocar el botón: lo que escribiste sigue aquí.'; return; }
   if(!bot){ envios.push(Date.now()); localStorage.setItem('replay-envios',JSON.stringify(envios)); medir('generate_lead',{tipo:fila.tipo||''}); }
   $('#dTit').innerHTML=`Gracias, <span class="k">${fila.nombre.split(' ')[0].replace(/[<>&]/g,'')}.</span>`;
   $('#dTxt').textContent=CONFIG.calendario?'Ya tenemos tus datos. Ahora elige el día y la hora de tu llamada.':'Ya tenemos tus datos. Te escribimos muy pronto para agendar la llamada.';
