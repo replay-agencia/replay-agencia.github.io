@@ -728,7 +728,7 @@ const CONFIG = {
   correo:     'replay.grwth@gmail.com',
   claveCorreo:'6905e6e4-1334-475b-afa9-4990f296443a',
   whatsapp:   '',
-  calendario: '',
+  calendario: 'https://calendly.com/replay-grwth/45min',
   youtube:    'https://www.youtube.com/@Replay.Agency',
   instagram:  'https://www.instagram.com/replay.ag/',
   x:          '',
@@ -962,10 +962,10 @@ $('#fNext').onclick=async()=>{
   const ok = bot || (await Promise.all([guardar(),enviarCorreo()].map(p=>p.catch(()=>false)))).some(Boolean);
   b.disabled=false;
 
-  if(!ok){ ver(3); $('#fErr').textContent='No pudimos enviar tus datos. Revisa tu conexión y vuelve a tocar el botón: lo que escribiste sigue aquí.'; return; }
-  if(!bot){ envios.push(Date.now()); localStorage.setItem('replay-envios',JSON.stringify(envios)); medir('generate_lead',{tipo:fila.tipo||''}); }
+  if(!ok && !CONFIG.calendario){ ver(3); $('#fErr').textContent='No pudimos enviar tus datos. Revisa tu conexión y vuelve a tocar el botón: lo que escribiste sigue aquí.'; return; }
+  if(ok && !bot){ envios.push(Date.now()); localStorage.setItem('replay-envios',JSON.stringify(envios)); medir('generate_lead',{tipo:fila.tipo||''}); }
   $('#dTit').innerHTML=`Gracias, <span class="k">${fila.nombre.split(' ')[0].replace(/[<>&]/g,'')}.</span>`;
-  $('#dTxt').textContent=CONFIG.calendario?'Ya tenemos tus datos. Ahora elige el día y la hora de tu llamada.':'Ya tenemos tus datos. Te escribimos muy pronto para agendar la llamada.';
+  $('#dTxt').textContent=!ok?'Elige el día y la hora de tu llamada.':CONFIG.calendario?'Ya tenemos tus datos. Ahora elige el día y la hora de tu llamada.':'Ya tenemos tus datos. Te escribimos muy pronto para agendar la llamada.';
   const A=[];
   if(CONFIG.calendario){
 
