@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Replay">
 <meta property="og:url" content="https://replay-agencia.github.io/">
 <meta property="og:title" content="Replay — Aumentamos tus ventas con sistemas">
-<meta property="og:description" content="Contenido con estrategia, web, CRM y automatizaciones para que seas un referente en tu nicho, te escriban y te compren.">
+<meta property="og:description" content="Contenido con estrategia, web, CRM y automatizaciones para que estés posicionado en tu nicho, te escriban y te compren.">
 <meta property="og:image" content="https://replay-agencia.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -135,16 +135,14 @@ body.menu-open .mobile-menu{clip-path:inset(0)}
 .scroll-ind i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--azul);animation:drip 2s var(--ease) infinite}
 @keyframes drip{to{top:110%}}
 
-.reel-wrap{padding-bottom:clamp(90px,14vh,170px)}
-.reel{position:relative;width:100%;aspect-ratio:16/8.4;overflow:hidden;background:var(--negro);color:var(--blanco);transform-origin:50% 0}
-.reel canvas{position:absolute;inset:0;width:100%;height:100%}
-.reel .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,40px)}
-.reel .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.reel .play{position:absolute;inset:0;margin:auto;width:clamp(96px,10vw,140px);height:clamp(96px,10vw,140px);background:var(--azul);display:grid;place-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.reel .big{font-family:var(--title);font-size:clamp(32px,5.4vw,88px);letter-spacing:-.05em;line-height:.95;text-transform:none}
+.reel-wrap{padding-top:clamp(40px,7vh,80px);padding-bottom:clamp(90px,14vh,170px)}
+.reel{position:relative;width:100%;aspect-ratio:16/7.6;overflow:hidden;background:var(--negro);color:var(--blanco);cursor:pointer}
 .reel video{position:absolute;inset:0;width:100%;height:100%;background:var(--negro);display:none}
-.reel .play{border:0;border-radius:0;color:inherit;font-family:inherit;cursor:pointer}
-.reel.on{aspect-ratio:16/9}.reel.on video{display:block}.reel.on .in,.reel.on canvas{display:none}
+.reel .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,3.4vw,48px);padding:24px;text-align:center}
+.reel .in p{font-family:var(--title);font-size:clamp(34px,5.6vw,88px);letter-spacing:-.05em;line-height:.95}
+.reel .in p span{display:block}
+.reel.on .in{display:none}
+.reel.on{aspect-ratio:16/9;cursor:auto}.reel.on video{display:block}
 
 .marq{overflow:hidden;white-space:nowrap;padding:3.4vh 0}
 .marq .tr{display:inline-flex;will-change:transform}
@@ -397,10 +395,14 @@ footer{padding-top:80px;overflow:hidden}
 @media (max-width:700px){
   .hero .meta .hide-m{display:none}
   .hero .foot{grid-template-columns:1fr}
+
+  .hero{justify-content:flex-start;gap:26px}
+  .hmid{display:contents}
+  .hero .incl-box{order:2}
+  .hero .foot{padding-top:22px;gap:22px}
   .incl{grid-template-columns:1fr}
   .incl li{padding:7px 0;font-size:14px}
   .scroll-ind{display:none}
-  .reel{aspect-ratio:4/5}
   .cases .head{flex-direction:column;align-items:flex-start}
   .gar .bot{grid-template-columns:1fr}
   .app .bd{grid-template-columns:1fr}
@@ -408,6 +410,7 @@ footer{padding-top:80px;overflow:hidden}
   .app{transform:none;box-shadow:10px 10px 0 var(--beige)}
   .two{grid-template-columns:1fr}
   .fbot{flex-direction:column}
+  .reel{aspect-ratio:1/1}
   .q .a p{padding-right:0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -456,7 +459,7 @@ footer{padding-top:80px;overflow:hidden}
       <span class="line"><span>con <span class="k">sistemas.</span></span></span>
     </h1>
     <div class="incl-box rv">
-      <span class="lbl">Lo que armamos</span>
+      <span class="lbl">Todo lo que hacemos</span>
       <ul class="incl">
         <li>Contenido y guiones</li>
         <li>Respuestas automáticas a consultas</li>
@@ -472,7 +475,7 @@ footer{padding-top:80px;overflow:hidden}
     </div>
   </div>
   <div class="foot">
-    <p class="s rv">No tener un sistema completo solo te hace perder horas. El contenido es solo una parte. Nosotros convertimos a espectadores en clientes.<b>Tú apareces en cámara. Nosotros hacemos el resto.</b></p>
+    <p class="s rv">No tener un sistema completo solo te hace perder horas y clientes. El contenido es solo una parte. Nosotros convertimos a espectadores en clientes.<b>Tú apareces en cámara. Nosotros hacemos el resto.</b></p>
     <div class="acts rv">
       <a href="#contacto" class="btn lg magnetic" data-link data-cursor="Hablar">Agenda tu diagnóstico <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -481,13 +484,11 @@ footer{padding-top:80px;overflow:hidden}
 
 <div class="reel-wrap clara px">
   <div class="reel" id="reel" data-cursor="Ver">
-    <canvas id="reelCv"></canvas>
-    <video id="vsl" src="vsl.mp4" preload="none" playsinline></video>
     <div class="in">
-      <div class="row"><span>Showreel</span><span>2026</span></div>
-      <button type="button" class="play" id="vslPlay" aria-label="Ver el video de Replay">▶&nbsp;Ver</button>
-      <div class="row" style="align-items:end"><div class="big">Lo que hacemos,<br><span class="k">en movimiento.</span></div><span>(01:31)</span></div>
+      <p>Mira cómo un sistema <span class="k">se convierte en ventas.</span></p>
+      <button type="button" class="btn lg" id="vslPlay">▶&nbsp; Ver video · 1:45</button>
     </div>
+    <video id="vsl" src="vsl.mp4?v=12" preload="none" playsinline></video>
   </div>
 </div>
 
@@ -499,13 +500,13 @@ footer{padding-top:80px;overflow:hidden}
 <section class="sec px clara manifest">
   <div class="grid12">
     <div class="side"><span class="lbl rv">Quiénes somos</span></div>
-    <p class="txt" id="manif">Tu competencia sabe menos que tú y vende más. Lo ven en internet todos los días. A ti no. Somos Replay. Armamos el sistema completo para que seas un referente en tu nicho, te escriban y te compren.</p>
+    <p class="txt" id="manif">Tu competencia sabe menos que tú y vende más. Lo ven en internet todos los días. A ti no. Somos Replay. Armamos el sistema completo para que estés posicionado en tu nicho, te escriban y te compren.</p>
   </div>
 </section>
 
 <section class="sec px oscura" id="metodo">
   <div class="svc-head">
-    <div><span class="lbl rv">Nuestro método</span><h2 class="h2 rv" style="margin-top:24px">Un sistema<br><span class="k">personalizado.</span></h2></div>
+    <div><span class="lbl rv">Nuestro método</span><h2 class="h2 rv" style="margin-top:24px">Un sistema<br><span class="k">completo.</span></h2></div>
     <div class="side"><p class="s revela" id="metTxt">La mayoría de agencias solo produce contenido con una plantilla. Nosotros unimos estrategias personalizadas, sistemas y automatizaciones, con criterio humano y datos cada semana.</p><span class="chip rv">Done For You.</span></div>
   </div>
 </section>
@@ -520,9 +521,9 @@ footer{padding-top:80px;overflow:hidden}
         <li>Quieres vender más y pasar menos horas atado a tu negocio.</li>
         <li>Ves a competidores que saben menos que tú vendiendo más en redes.</li>
         <li>Quieres que te lo hagan, no aprender a hacerlo.</li>
-        <li>Estás dispuesto a ponerte delante de la cámara.</li>
+        <li>Tú o alguien de tu equipo está dispuesto a grabar.</li>
       </ul>
-      <p class="no s rv">No es para ti si buscas resultados de la noche a la mañana o no quieres aparecer en tu contenido.</p>
+      <p class="no s rv">No es para ti si buscas resultados de la noche a la mañana o si nadie de tu negocio quiere grabar.</p>
     </div>
   </div>
 </section>
@@ -536,7 +537,7 @@ footer{padding-top:80px;overflow:hidden}
     </div>
     <div class="steps">
       <div class="step" data-i="0"><span class="lbl">Fase 01</span><h3>Onboarding</h3>
-        <p class="s">Arrancamos sin esperas. Sabes desde el primer día qué vamos a hacer y por qué.</p>
+        <p class="s">Arrancamos sin esperar. Sabes desde el primer día qué vamos a hacer y por qué.</p>
         <ul class="dias">
           <li><b>Día 1</b><span>Conocemos tu negocio y te incluimos en el CRM.</span></li>
           <li><b>Día 2</b><span>Hacemos el estudio de mercado de tu nicho.</span></li>
@@ -545,14 +546,14 @@ footer{padding-top:80px;overflow:hidden}
       <div class="step" data-i="1"><span class="lbl">Fase 02</span><h3>Desarrollo del sistema</h3>
         <p class="s">Armamos tu perfil, web, guiones y automatizaciones, y dejamos todo funcionando.</p>
         <ul class="dias">
-          <li><b>Día 5</b><span>Te enviamos el plan completo para tu cuenta: branding, optimización de perfil, guiones e historias.</span></li>
-          <li><b>Día 6</b><span>Armamos tu página web con SEO.</span></li>
+          <li><b>Día 5</b><span>Te enviamos el plan completo para tu cuenta: branding, optimización de perfil, guiones para tus videos e historias de Instagram.</span></li>
+          <li><b>Día 6</b><span>Armamos tu página web con SEO u optimizamos la que ya tienes.</span></li>
           <li><b>Día 7</b><span>Instalamos las automatizaciones que responden consultas y mensajes.</span></li>
         </ul></div>
       <div class="step" data-i="2"><span class="lbl">Fase 03</span><h3>Conversión activa</h3>
         <p class="s">Publicamos con estrategia para que empiecen a llegar consultas de clientes nuevos.</p>
         <ul class="dias">
-          <li><b>Cada semana</b><span>Analizamos las métricas y ajustamos lo que haga falta.</span></li>
+          <li><b>Cada semana</b><span>Analizamos las métricas y ajustamos para mejorar el rendimiento.</span></li>
           <li><b>Siempre</b><span>Comunicación constante con nuestro equipo.</span></li>
         </ul></div>
       <div class="step" data-i="3"><span class="lbl">Fase 04</span><h3>Escala</h3><p class="s">Con los datos en la mano, ajustamos la estrategia semana a semana para conseguir más conversaciones, más cierres y más facturación.</p></div>
@@ -586,7 +587,7 @@ footer{padding-top:80px;overflow:hidden}
     </div>
     <figure class="shot rv">
       <div class="marco"><div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>replay · Tu panel</span></div>
-        <img src="crm-leads.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Panel del CRM de Replay: leads del mes, etapas de venta y el contenido que trajo cada lead"></div>
+        <img src="crm-leads.webp?v=3012" width="1600" height="1000" loading="lazy" decoding="async" alt="Panel del CRM de Replay: consultas y ventas del mes, y qué trajo cada video"></div>
       <figcaption>Captura real del CRM, con datos de ejemplo.</figcaption>
     </figure>
   </div>
@@ -613,7 +614,7 @@ footer{padding-top:80px;overflow:hidden}
     <div class="qa">
       <div class="q rv"><button>¿Cuánto cuesta?<i></i></button><div class="a"><div><p class="s">Depende de tu punto de partida y de lo que necesites. En la llamada de diagnóstico vemos tu caso y te damos una propuesta cerrada, sin sorpresas.</p></div></div></div>
       <div class="q rv"><button>¿Cuándo veo resultados?<i></i></button><div class="a"><div><p class="s">El método dura 90 días, en 4 fases. No prometemos cifras: te mostramos el sistema, el proceso y los datos cada semana. Y si cumples tu parte y en 90 días no tienes un flujo constante de consultas, seguimos trabajando sin costo hasta lograrlo.</p></div></div></div>
-      <div class="q rv"><button>¿Tengo que grabar yo?<i></i></button><div class="a"><div><p class="s">Sí. Tu parte es aparecer en cámara. Nosotros nos encargamos del resto: estrategia, guiones, edición, publicación y conversión.</p></div></div></div>
+      <div class="q rv"><button>¿Tengo que grabar yo?<i></i></button><div class="a"><div><p class="s">Tú o alguien de tu equipo. En un negocio de autos, por ejemplo, puede grabar un vendedor. Nosotros nos encargamos del resto: estrategia, guiones, edición, publicación y conversión.</p></div></div></div>
       <div class="q rv"><button>¿Incluye anuncios pagados?<i></i></button><div class="a"><div><p class="s">No. El método es 100% orgánico: contenido, distribución y conversión, sin depender de anuncios.</p></div></div></div>
       <div class="q rv"><button>¿Hay permanencia?<i></i></button><div class="a"><div><p class="s">Sí: el proceso dura 90 días, que es el tiempo que necesita el sistema para funcionar. Después decides si seguimos juntos.</p></div></div></div>
       <div class="q rv"><button>¿Qué pasa en la llamada?<i></i></button><div class="a"><div><p class="s">Es una llamada de diagnóstico gratis de 30 a 45 minutos: vemos dónde estás atascado, te hacemos algunas preguntas y te decimos con claridad si encajamos.</p></div></div></div>
@@ -809,11 +810,13 @@ function lienzo(cv, opts={}){
     requestAnimationFrame(loop);
   })();
 }
-lienzo($('#reelCv'),{lines:60});
 
-$('#reel').addEventListener('click',()=>{ const r=$('#reel'), v=$('#vsl'); if(r.classList.contains('on')||r.dataset.sin) return;
-  r.classList.add('on'); r.dataset.cursor=''; $('#cursor')?.classList.remove('big'); v.controls=true; v.play().catch(()=>{}); window.ScrollTrigger&&ScrollTrigger.refresh(); });
-$('#vsl').addEventListener('error',()=>{ const r=$('#reel'); r.classList.remove('on'); r.dataset.sin=1; r.dataset.cursor='Pronto'; $('#vslPlay').textContent='Pronto'; });
+(()=>{ const r=$('#reel'), v=$('#vsl');
+  const abrir=()=>{ if(r.classList.contains('on')||r.dataset.sin) return;
+    r.classList.add('on'); r.dataset.cursor=''; $('#cursor')?.classList.remove('big'); v.controls=true; v.play().catch(()=>{}); window.ScrollTrigger&&ScrollTrigger.refresh(); };
+  r.addEventListener('click',abrir); $('#vslPlay').addEventListener('click',abrir);
+  v.addEventListener('error',()=>{ r.classList.remove('on'); r.dataset.sin=1; r.dataset.cursor='Pronto'; $('#vslPlay').textContent='Pronto'; });
+})();
 $$('#casos:not([hidden]) .case canvas').forEach(c=>lienzo(c,{lines:40}));
 
 $$('.svc-row').forEach(r=>r.addEventListener('click',()=>{ const o=r.classList.contains('open'); $$('.svc-row').forEach(x=>x.classList.remove('open')); if(!o) r.classList.add('open'); setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),750); }));
@@ -862,8 +865,6 @@ function intro(){
   gsap.fromTo('.h-title .line > span',{y:0,yPercent:105},{yPercent:0,duration:1.4,ease:'expo.out',stagger:.09,delay:.05});
 
   $$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
-
-  gsap.fromTo('#reel',{scale:.88},{scale:1,ease:'none',scrollTrigger:{trigger:'#reel',start:'top bottom',end:'top 25%',scrub:true}});
 
   const tr=$('#marq'); let x=0, v=1;
   ScrollTrigger.create({onUpdate:s=>{ v=1+Math.min(Math.abs(s.getVelocity())/300,8); }});
